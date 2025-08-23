@@ -148,6 +148,68 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: "reglas-negocio", title: "Reglas de Negocio con ejemplos aplicados", icon: icons.clipboardCheck, content: `<ul class="list-disc pl-6 text-sm leading-relaxed space-y-1"><li>El documento de identidad debe existir en <strong>RENIEC</strong>. <em>Ejemplo:</em> rechazar carga de DNI no válido.</li><li>Validación de relación entre campos. <em>Ejemplo:</em> si el tipo de documento es <strong>RUC</strong>, la nacionalidad debe ser “Peruana”.</li><li>Restricciones de negocio. <em>Ejemplo:</em> un cliente solo puede tener una póliza de cierto tipo vigente al mismo tiempo.</li><li>Umbrales. <em>Ejemplo:</em> si la <strong>prima</strong> supera un umbral, requiere aprobación de supervisor.</li></ul>` },
     { id: "lineamientos", title: "Lineamientos de Gobierno de Datos", icon: icons.shieldCheck, content: `<div class="grid md:grid-cols-2 gap-4"><div class="space-y-2 text-sm"><h4 class="font-semibold">Políticas internas</h4><p>Definir políticas de calidad, seguridad y uso; roles y responsabilidades; procedimientos de alta/baja de datos críticos.</p><h4 class="font-semibold mt-4">Ciclo de vida</h4><div class="grid grid-cols-1 md:grid-cols-5 gap-3">${[{t:"Creación"},{t:"Almacenamiento"},{t:"Uso"},{t:"Archivo"},{t:"Eliminación segura"}].map((s,i)=>`<div class="flex items-center gap-2 p-3 rounded-xl border bg-neutral-50 dark:bg-neutral-900/60 border-neutral-200 dark:border-neutral-800"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary text-secondary-foreground text-xs font-bold">${i+1}</span><span class="font-medium">${s.t}</span>${i<4?icons.arrowRight:''}</div>`).join('')}</div><p class="mt-2">Ejemplo: datos de clientes se eliminan después de <strong>10 años</strong> de finalizada la relación contractual, según políticas.</p></div><div class="space-y-2 text-sm"><h4 class="font-semibold">Herramientas de apoyo</h4><ul class="list-disc pl-6"><li><strong>Data Catalog</strong></li><li><strong>Metadata Management</strong></li><li><strong>Data Quality Tools</strong></li></ul>${buildCard('Buenas prácticas', 'Versionar reglas, documentar linaje, automatizar controles y reportes de calidad, y educar a las áreas usuarias.')}</div></div>` },
     { id: "ejemplos", title: "Ejemplos prácticos y ejercicios", icon: icons.table2, content: buildValidableTableHTML() },
+    { id: "dama-ejercicios", title: "DAMA en la Práctica: Ejercicios", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z"/><path d="M6.5 8.5A3 3 0 0 0 8 13h8a3 3 0 0 0 1.5-4.5L14 6Z"/><path d="M14 13h-4a4 4 0 0 0-4 4v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2a4 4 0 0 0-4-4Z"/></svg>`,
+      content: `
+        <p class="text-sm leading-relaxed">El framework DAMA-DMBOK es el estándar de la industria para la gestión de datos. Aquí profundizamos en conceptos clave y aplicamos el conocimiento con ejercicios prácticos.</p>
+
+        <h4 class="font-semibold text-lg mt-4">Dimensiones de Calidad de Datos</h4>
+        <p class="text-sm">La calidad de datos no es un concepto único. DAMA la descompone en varias dimensiones medibles. Veamos algunas aplicadas a nuestra tabla de ejemplo:</p>
+        <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+          <li><strong>Completitud:</strong> ¿Están presentes todos los datos requeridos? <br><em>Ejemplo: La Fila #2 tiene un <code>docNumero</code> vacío. Esto viola la completitud de un campo crítico.</em></li>
+          <li><strong>Unicidad:</strong> ¿Hay registros duplicados? <br><em>Ejemplo: Las Filas #1 y #4 tienen el mismo DNI ('12345678'), lo que viola la unicidad si la regla es un DNI por persona.</em></li>
+          <li><strong>Validez / Conformidad:</strong> ¿Los datos se ajustan a los formatos o reglas definidas? <br><em>Ejemplo: La Fila #7 tiene un DNI '9999ABCD' que no se conforma al formato de 8 dígitos numéricos. La Fila #2 tiene un correo ('ana@@mail..com') con formato inválido.</em></li>
+          <li><strong>Consistencia:</strong> ¿Hay contradicciones entre datos relacionados? <br><em>Ejemplo: La Fila #5 muestra una edad declarada de 15 años, pero la fecha de nacimiento es de 1990. Estos datos son inconsistentes.</em></li>
+          <li><strong>Exactitud:</strong> ¿El dato representa correctamente la realidad? <br><em>Ejemplo: Si supiéramos que Juan Pérez (Fila #1) en realidad nació en 1991, el dato '1990-05-10' sería inexacto. La exactitud a menudo requiere una fuente externa de verdad (source of truth).</em></li>
+          <li><strong>Puntualidad (Timeliness):</strong> ¿El dato está disponible cuando se necesita? <br><em>Ejemplo: Si una póliza nueva se registra en el sistema una semana después de su firma, podría causar problemas si el cliente tiene un siniestro en ese lapso. Esto sería una falla de puntualidad.</em></li>
+        </ul>
+
+        <h4 class="font-semibold text-lg mt-6">Gestión de Metadatos</h4>
+        <p class="text-sm">Los metadatos son "datos sobre los datos". Son cruciales para el gobierno de datos, ya que proporcionan contexto y confianza. Un Data Steward es un curador clave de los metadatos.</p>
+        <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+            <li><strong>Metadatos de Negocio:</strong> Definen el significado y uso del dato. <em>Ejemplo: La definición de "Estado Póliza" como "Vigente", "Cancelada" o "Expirada".</em></li>
+            <li><strong>Metadatos Técnicos:</strong> Describen la estructura del dato. <em>Ejemplo: El campo <code>prima</code> es de tipo numérico (decimal), con una precisión de (10, 2).</em></li>
+            <li><strong>Metadatos Operacionales:</strong> Trazabilidad y linaje del dato. <em>Ejemplo: El campo <code>supervisorAprob</code> fue modificado por el usuario 'supervisor01' el día 2024-08-21.</em></li>
+        </ul>
+
+        <h4 class="font-semibold text-lg mt-6">Ejercicios de Escenario</h4>
+        <div class="space-y-3">
+          <div class="p-4 border rounded-lg bg-neutral-50 dark:bg-neutral-900/60 border-neutral-200 dark:border-neutral-800">
+            <p class="font-semibold">Escenario 1: Conflicto de Definiciones</p>
+            <p class="text-sm mt-1">El equipo de Marketing considera a un cliente como "Activo" si ha comprado en los últimos 12 meses. El equipo de Finanzas lo considera "Activo" solo si no tiene deudas pendientes. Como Data Steward, ¿qué problema identifica y cómo procedería?</p>
+            <details class="text-sm mt-2">
+              <summary class="cursor-pointer text-blue-600 dark:text-blue-400 hover:underline">Ver Solución</summary>
+              <div class="p-2 mt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <p><strong>Problema:</strong> Falta de una definición única y gobernada para un término de negocio crítico ("Cliente Activo"). Esto viola la dimensión de <strong>Consistencia</strong> a nivel de toda la organización.</p>
+                <p><strong>Procedimiento:</strong></p>
+                <ol class="list-decimal pl-5">
+                  <li>Documentar ambas definiciones y los stakeholders involucrados.</li>
+                  <li>Facilitar una reunión con los Data Owners de Marketing y Finanzas para negociar una definición estándar para toda la empresa.</li>
+                  <li>Una vez acordada, registrar la nueva definición oficial en el Glosario de Negocio del Catálogo de Datos.</li>
+                  <li>Comunicar la nueva definición a todos los equipos relevantes.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+          <div class="p-4 border rounded-lg bg-neutral-50 dark:bg-neutral-900/60 border-neutral-200 dark:border-neutral-800">
+            <p class="font-semibold">Escenario 2: Dato Sensible Expuesto</p>
+            <p class="text-sm mt-1">Un analista de negocio le informa que un reporte de ventas enviado por correo electrónico incluye el número de tarjeta de crédito completo de los clientes. ¿Qué principio de gobierno de datos se está violando y qué acción inmediata tomaría?</p>
+            <details class="text-sm mt-2">
+              <summary class="cursor-pointer text-blue-600 dark:text-blue-400 hover:underline">Ver Solución</summary>
+              <div class="p-2 mt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <p><strong>Principio Violado:</strong> <strong>Seguridad de Datos</strong>. Un dato personal y financiero altamente sensible (PCI) está siendo expuesto en un canal no seguro.</p>
+                <p><strong>Acción Inmediata:</strong></p>
+                <ol class="list-decimal pl-5">
+                  <li>Solicitar al equipo de TI que detenga la distribución de ese reporte inmediatamente.</li>
+                  <li>Clasificar el campo "tarjeta" como "Dato Crítico/Sensible" en el catálogo de datos, si no lo estaba ya.</li>
+                  <li>Trabajar con el Data Custodian (TI) para aplicar una técnica de enmascaramiento (como la función <code>mask()</code> que usamos en la tabla) al campo de la tarjeta en la fuente del reporte.</li>
+                  <li>Asegurarse de que la nueva versión del reporte se distribuya y la antigua se elimine.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
+      `
+    },
     { id: "conclusiones", title: "Conclusiones y Recomendaciones", icon: icons.fileSearch, content: `<ul class="list-disc pl-6 text-sm leading-relaxed space-y-1"><li>El Data Steward es el guardián de la <strong>calidad</strong> y la <strong>trazabilidad</strong>.</li><li>Su trabajo evita errores operativos, riesgos regulatorios y pérdidas económicas.</li><li>Recomendación: aplicar validaciones desde la entrada de datos, definir lineamientos claros y fomentar cultura de datos.</li></ul>`},
     { id: "referencias", title: "Referencias Bibliográficas", icon: icons.bookOpen, content: `<ul class="list-disc pl-6 text-sm leading-relaxed"><li><strong>DAMA International</strong> — DAMA-DMBOK: Data Management Body of Knowledge.</li><li><strong>ISO 8000</strong> — Data Quality.</li><li><strong>ISO/IEC 38505</strong> — Gobernanza de Datos.</li><li><strong>Data Governance Institute (DGI)</strong>.</li><li><strong>Experiencia profesional</strong> de Miguel Jonathan Mogrovejo Cárdenas en proyectos de Gobierno de Datos y Calidad de la Información.</li></ul>` },
   ];
