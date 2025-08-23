@@ -148,6 +148,63 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: "reglas-negocio", title: "Reglas de Negocio con ejemplos aplicados", icon: icons.clipboardCheck, content: `<ul class="list-disc pl-6 text-sm leading-relaxed space-y-1"><li>El documento de identidad debe existir en <strong>RENIEC</strong>. <em>Ejemplo:</em> rechazar carga de DNI no válido.</li><li>Validación de relación entre campos. <em>Ejemplo:</em> si el tipo de documento es <strong>RUC</strong>, la nacionalidad debe ser “Peruana”.</li><li>Restricciones de negocio. <em>Ejemplo:</em> un cliente solo puede tener una póliza de cierto tipo vigente al mismo tiempo.</li><li>Umbrales. <em>Ejemplo:</em> si la <strong>prima</strong> supera un umbral, requiere aprobación de supervisor.</li></ul>` },
     { id: "lineamientos", title: "Lineamientos de Gobierno de Datos", icon: icons.shieldCheck, content: `<div class="grid md:grid-cols-2 gap-4"><div class="space-y-2 text-sm"><h4 class="font-semibold">Políticas internas</h4><p>Definir políticas de calidad, seguridad y uso; roles y responsabilidades; procedimientos de alta/baja de datos críticos.</p><h4 class="font-semibold mt-4">Ciclo de vida</h4><div class="grid grid-cols-1 md:grid-cols-5 gap-3">${[{t:"Creación"},{t:"Almacenamiento"},{t:"Uso"},{t:"Archivo"},{t:"Eliminación segura"}].map((s,i)=>`<div class="flex items-center gap-2 p-3 rounded-xl border bg-neutral-50 dark:bg-neutral-900/60 border-neutral-200 dark:border-neutral-800"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary text-secondary-foreground text-xs font-bold">${i+1}</span><span class="font-medium">${s.t}</span>${i<4?icons.arrowRight:''}</div>`).join('')}</div><p class="mt-2">Ejemplo: datos de clientes se eliminan después de <strong>10 años</strong> de finalizada la relación contractual, según políticas.</p></div><div class="space-y-2 text-sm"><h4 class="font-semibold">Herramientas de apoyo</h4><ul class="list-disc pl-6"><li><strong>Data Catalog</strong></li><li><strong>Metadata Management</strong></li><li><strong>Data Quality Tools</strong></li></ul>${buildCard('Buenas prácticas', 'Versionar reglas, documentar linaje, automatizar controles y reportes de calidad, y educar a las áreas usuarias.')}</div></div>` },
     { id: "ejemplos", title: "Ejemplos prácticos y ejercicios", icon: icons.table2, content: buildValidableTableHTML() },
+    { id: "dia-a-dia", title: "Un Día en la Vida de un Data Steward", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M12 11v4"/><path d="M12 11a2 2 0 0 0-2-2H8"/><path d="M12 11a2 2 0 0 1 2-2h2"/></svg>`,
+      content: `
+        <p class="text-sm leading-relaxed">Más allá de la teoría, el rol del Data Steward es eminentemente práctico. A continuación, se describen las actividades y habilidades que definen su quehacer diario.</p>
+        <div class="grid md:grid-cols-2 gap-6 mt-4">
+          <div>
+            <h4 class="font-semibold text-lg">Actividades Clave</h4>
+            <ul class="list-disc pl-6 space-y-2 text-sm mt-2">
+              <li><strong>Monitorear Dashboards de Calidad:</strong> Revisar diariamente los indicadores de calidad de datos para dominios críticos (clientes, productos) e identificar anomalías o tendencias negativas.</li>
+              <li><strong>Investigar y Resolver Incidencias:</strong> Atender tickets o solicitudes de usuarios que reportan datos incorrectos. Implica investigar la causa raíz del problema (ej. un error en un ETL, un fallo en la validación de un formulario).</li>
+              <li><strong>Gestionar el Catálogo de Datos:</strong> Enriquecer y mantener el glosario de negocio, documentando nuevas métricas, actualizando definiciones y certificando activos de datos como "fuente de verdad".</li>
+              <li><strong>Colaborar con Proyectos:</strong> Participar en reuniones de nuevos proyectos para asegurar que los requerimientos de datos, la calidad y el gobierno se consideren desde el inicio.</li>
+              <li><strong>Facilitar la Gobernanza:</strong> Preparar material y participar en los comités de gobierno de datos, ayudando a los Data Owners a tomar decisiones informadas sobre políticas y estándares.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg">Habilidades Blandas Esenciales</h4>
+            <div class="space-y-3 mt-2">
+              ${buildPillar(icons.clipboardCheck, 'Comunicación', 'Traducir problemas técnicos complejos a un lenguaje que el negocio pueda entender y viceversa.')}
+              ${buildPillar(icons.shield, 'Negociación y Diplomacia', 'Mediar entre departamentos que pueden tener intereses o definiciones de datos conflictivas.')}
+              ${buildPillar(icons.fileSearch, 'Pensamiento Analítico', 'Tener la curiosidad y la capacidad de "conectar los puntos" para encontrar la causa raíz de un problema de datos.')}
+            </div>
+          </div>
+        </div>
+      `
+    },
+    { id: "caso-de-estudio", title: "Estudio de Caso: Saneando Datos", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 2H8.6c-.4 0-.8.2-1.1.5-.3.3-.5.7-.5 1.1V21c0 .6.4 1 1 1h7.8c.6 0 1-.4 1-1V5.4c0-.4-.2-.8-.5-1.1l-3-3z"/><path d="M15.5 2v3.5c0 .3.2.5.5.5h3.5"/><path d="m10.5 17-2-2 2-2"/><path d="m14.5 13 2 2-2 2"/></svg>`,
+      content: `
+        <p class="text-sm leading-relaxed">Este caso práctico ilustra cómo un Data Steward aborda un problema de negocio real aplicando los principios y herramientas de la gestión de datos.</p>
+        <div class="p-4 border rounded-lg bg-neutral-50 dark:bg-neutral-900/60 border-neutral-200 dark:border-neutral-800 mt-4">
+          <h4 class="font-semibold text-lg">El Problema: Campaña de Marketing en Riesgo</h4>
+          <p class="text-sm mt-1">El departamento de Marketing planea lanzar una campaña de email y SMS para ofrecer un nuevo seguro a 10,000 clientes existentes. Sin embargo, en campañas anteriores, la tasa de rebote de correos fue del 30% y muchos SMS no se pudieron entregar. Marketing acude al equipo de Gobierno de Datos en busca de ayuda. Se le asigna el caso a usted, el Data Steward del dominio "Clientes".</p>
+        </div>
+        <h4 class="font-semibold text-lg mt-6">El Proceso del Data Steward</h4>
+        <ol class="relative border-l border-neutral-200 dark:border-neutral-700 mt-4 space-y-6">
+          <li class="ml-6">
+            <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-neutral-900 dark:bg-blue-900"><p class="text-sm">1</p></span>
+            <h5 class="font-semibold">Perfilado y Diagnóstico</h5>
+            <p class="text-sm">Usando una herramienta de Data Quality, perfila la tabla de clientes. Descubre que: 1) 25% de los correos tienen un formato inválido (como 'sin_correo@dominio.com'). 2) 15% de los teléfonos no tienen el prefijo correcto de 9 dígitos. 3) Hay un 5% de clientes duplicados por DNI.</p>
+          </li>
+          <li class="ml-6">
+            <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-neutral-900 dark:bg-blue-900"><p class="text-sm">2</p></span>
+            <h5 class="font-semibold">Análisis de Causa Raíz</h5>
+            <p class="text-sm">Investiga el linaje de los datos. Descubre que los datos de clientes provienen de dos fuentes: el sistema de ventas web (con validaciones estrictas) y un formulario de carga manual usado por el call center (sin validaciones). La mayoría de los errores provienen de la carga manual.</p>
+          </li>
+          <li class="ml-6">
+            <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-neutral-900 dark:bg-blue-900"><p class="text-sm">3</p></span>
+            <h5 class="font-semibold">Plan de Remediación y Gobernanza</h5>
+            <p class="text-sm">Presenta sus hallazgos al Data Owner de Clientes. Juntos, definen un plan: 1) Corregir los datos existentes mediante un script de limpieza. 2) Implementar validaciones obligatorias en el formulario del call center. 3) Establecer una regla de negocio en el Catálogo de Datos: "Todo nuevo cliente debe tener un correo y teléfono con formato válido".</p>
+          </li>
+           <li class="ml-6">
+            <span class="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -left-3 ring-8 ring-white dark:ring-neutral-900 dark:bg-blue-900"><p class="text-sm">4</p></span>
+            <h5 class="font-semibold">Monitoreo y Resultados</h5>
+            <p class="text-sm">Una vez implementadas las correcciones, crea un dashboard de calidad de datos para el dominio de Clientes. El dashboard muestra que la validez de correos y teléfonos subió al 98%. Marketing puede ahora lanzar su campaña con una base de datos confiable, mejorando su efectividad y reduciendo costos.</p>
+          </li>
+        </ol>
+      `
+    },
     { id: "dama-ejercicios", title: "DAMA en la Práctica: Ejercicios", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z"/><path d="M6.5 8.5A3 3 0 0 0 8 13h8a3 3 0 0 0 1.5-4.5L14 6Z"/><path d="M14 13h-4a4 4 0 0 0-4 4v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2a4 4 0 0 0-4-4Z"/></svg>`,
       content: `
         <p class="text-sm leading-relaxed">El framework DAMA-DMBOK es el estándar de la industria para la gestión de datos. Aquí profundizamos en conceptos clave y aplicamos el conocimiento con ejercicios prácticos.</p>
